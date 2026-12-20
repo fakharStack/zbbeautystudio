@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Editable content lives in `src/data/` (business details, services, products, gallery); components read from it and never hard-code those values. Why: the client must be able to update details in one place.
+- Homepage sections live in `src/components/home/`; header, footer and floating WhatsApp button wrap `<Outlet />` in `src/routes/__root.tsx`. Why: every page shares the same shell.
+- Pages not yet built use the shared `PlaceholderPage` and `placeholderHead` (noindex). Why: one message and one look for all unbuilt pages.
+- WhatsApp links and messages are built only through `src/lib/whatsapp.ts`; opening-hours logic only in `src/lib/hours.ts`; both are covered by `src/test/studio-rules.test.ts`.
+- Absolute-URL SEO tags (canonical, og:url, og:image, schema url) are driven by `business.siteUrl` and omitted while it is empty. Why: the final domain is not known yet.
+- Photos are remote assets referenced by `.asset.json` pointers in `src/assets/`; icons and `og-image.png` are real files in `public/`.

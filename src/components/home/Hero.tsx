@@ -1,5 +1,6 @@
 import { Phone, Star } from "lucide-react";
-import heroPhoto from "@/assets/hero-mehndi.jpg.asset.json";
+import heroPhoto from "@/assets/hero-bridal-makeup.jpg.asset.json";
+import { Photo } from "@/components/Photo";
 import { OpenStatus } from "@/components/OpenStatus";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
@@ -52,14 +53,14 @@ export function Hero() {
             aria-hidden="true"
             className="absolute -right-5 -top-5 bottom-10 left-10 rounded-md bg-sand md:-right-8 md:-top-8"
           />
-          <img
+          <Photo
             src={heroPhoto.url}
-            alt="Hands with fresh mehndi and gold bangles resting on an ivory dress"
+            alt="Makeup artist applying lip colour to a bride with a fine brush"
             width={1400}
-            height={2100}
-            fetchPriority="high"
-            decoding="async"
-            className="relative aspect-[4/5] w-full rounded-md object-cover"
+            height={2099}
+            priority
+            className="relative aspect-[4/5] w-full rounded-md"
+            imgClassName="object-[50%_30%]"
           />
           <a
             href={business.mapsLink}

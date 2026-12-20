@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
+import { Photo } from "@/components/Photo";
 import { SectionHeading, ViewAllLink } from "@/components/home/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -31,19 +32,15 @@ export function GalleryPreview() {
               type="button"
               onClick={() => setIndex(i)}
               aria-label={`Open photo: ${photo.caption}`}
-              className="group relative mb-3 block w-full cursor-pointer break-inside-avoid overflow-hidden rounded-md bg-espresso/10 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring sm:mb-4"
+              className="group relative mb-3 block w-full cursor-pointer break-inside-avoid overflow-hidden rounded-md focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring sm:mb-4"
             >
-              <img
+              <Photo
                 src={photo.src}
                 alt={photo.alt}
-                loading="lazy"
-                decoding="async"
                 width={photo.width}
                 height={photo.height}
-                className={cn(
-                  "w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]",
-                  photo.aspect,
-                )}
+                className={cn("w-full", photo.aspect)}
+                imgClassName="transition-transform duration-500 group-hover:scale-[1.03]"
               />
               <span className="absolute bottom-2 left-2 rounded-sm bg-ivory/90 px-2 py-1 text-xs text-espresso">
                 {photo.caption}
@@ -64,12 +61,15 @@ export function GalleryPreview() {
           </DialogTitle>
           <DialogDescription className="sr-only">{current?.alt ?? ""}</DialogDescription>
           {current && (
-            <img
+            <Photo
+              key={current.src}
               src={current.src}
               alt={current.alt}
               width={current.width}
               height={current.height}
-              className="max-h-[70vh] w-full rounded-sm object-contain"
+              priority
+              className="mx-auto w-fit rounded-sm"
+              imgClassName="h-auto max-h-[70vh] w-auto max-w-full"
             />
           )}
           <div className="flex items-center justify-between">

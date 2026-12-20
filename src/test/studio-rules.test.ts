@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { lowestPrice } from "@/data/services";
 import { isOpenAt } from "@/lib/hours";
 import { buildBookingMessage, buildOrderMessage, orderTotal } from "@/lib/whatsapp";
 
@@ -50,5 +51,24 @@ describe("WhatsApp booking message", () => {
     expect(message).toContain("Name: Ayesha");
     expect(message).toContain("Service: Bridal makeup");
     expect(message).toContain("Preferred day/time: Saturday, 2:00 PM");
+  });
+});
+
+describe("service group starting price", () => {
+  const image = { src: "", alt: "", width: 1, height: 1 };
+  it("is the lowest confirmed price", () => {
+    const group = {
+      title: "Hair",
+      image,
+      items: [
+        { name: "Haircut", price: 800 },
+        { name: "Blow dry", price: 500 },
+        { name: "Colour", price: null },
+      ],
+    };
+    expect(lowestPrice(group)).toBe(500);
+  });
+  it("is empty while no price is confirmed, so the site says Ask on WhatsApp", () => {
+    expect(lowestPrice({ title: "Hair", image, items: [{ name: "Haircut", price: null }] })).toBeNull();
   });
 });

@@ -1,6 +1,7 @@
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ImagePlaceholder } from "@/components/ImagePlaceholder";
+import { Photo } from "@/components/Photo";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { SectionHeading, ViewAllLink } from "@/components/home/SectionHeading";
 import { Button } from "@/components/ui/button";
@@ -108,13 +109,12 @@ export function ProductsPreview() {
                 className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border-b border-border py-5"
               >
                 {p.image ? (
-                  <img
+                  <Photo
                     src={p.image}
                     alt={`${p.name} pack`}
-                    loading="lazy"
                     width={160}
                     height={160}
-                    className="h-20 w-20 rounded-md object-cover"
+                    className="h-20 w-20 shrink-0 rounded-md"
                   />
                 ) : (
                   <ImagePlaceholder

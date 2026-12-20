@@ -48,8 +48,8 @@ export function SiteFooter() {
           </h2>
           <ul className="mt-4 space-y-2 text-ivory/85">
             {navItems.map((item) => (
-              <li key={item.hash}>
-                <Link to="/" hash={item.hash} className="underline-offset-4 hover:underline">
+              <li key={item.to}>
+                <Link to={item.to} className="underline-offset-4 hover:underline">
                   {item.label}
                 </Link>
               </li>

@@ -1,5 +1,6 @@
 import aboutPhoto from "@/assets/about-hands.jpg.asset.json";
 import makeupPhoto from "@/assets/gallery-makeup.jpg.asset.json";
+import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading, ViewAllLink } from "@/components/home/SectionHeading";
 
@@ -27,23 +28,19 @@ export function AboutPreview() {
     <section id="about" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
       <div className="grid items-center gap-14 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
         <div className="relative mx-auto w-full max-w-sm pb-10 pr-8 md:max-w-none">
-          <img
+          <Photo
             src={aboutPhoto.url}
             alt="Hands applying a skin care product beside a small table"
-            loading="lazy"
-            decoding="async"
             width={1400}
             height={2100}
-            className="aspect-[4/5] w-full rounded-md object-cover"
+            className="aspect-[4/5] w-full rounded-md"
           />
-          <img
+          <Photo
             src={makeupPhoto.url}
             alt="Makeup brushes and powders on a cream surface"
-            loading="lazy"
-            decoding="async"
             width={1400}
             height={933}
-            className="absolute bottom-0 right-0 aspect-[4/3] w-1/2 rounded-md border-[6px] border-background object-cover"
+            className="absolute bottom-0 right-0 aspect-[4/3] w-1/2 rounded-md border-[6px] border-background"
           />
         </div>
 

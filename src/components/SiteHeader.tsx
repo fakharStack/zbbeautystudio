@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Menu } from "lucide-react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Logo } from "@/components/Logo";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
@@ -9,18 +9,15 @@ import { business } from "@/data/business";
 import { whatsappLink } from "@/lib/whatsapp";
 
 export const navItems = [
-  { label: "Services", hash: "services" },
-  { label: "Products", hash: "products" },
-  { label: "Gallery", hash: "gallery" },
-  { label: "About", hash: "about" },
-  { label: "Contact", hash: "contact" },
+  { label: "Services", to: "/services" },
+  { label: "Products", to: "/products" },
+  { label: "Gallery", to: "/gallery" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
 ] as const;
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
-  // Section chosen in the mobile menu. Scrolled to once the menu has finished closing,
-  // because closing the menu would otherwise cut the scroll short.
-  const pendingHash = useRef<string | null>(null);
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
@@ -32,9 +29,9 @@ export function SiteHeader() {
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {navItems.map((item) => (
             <Link
-              key={item.hash}
-              to="/"
-              hash={item.hash}
+              key={item.to}
+              to={item.to}
+              activeProps={{ className: "text-primary underline" }}
               className="text-[0.95rem] text-foreground/80 underline-offset-8 transition-colors hover:text-primary hover:underline"
             >
               {item.label}
@@ -56,29 +53,16 @@ export function SiteHeader() {
                 <Menu />
               </Button>
             </SheetTrigger>
-            <SheetContent
-              side="right"
-              className="w-[82vw] max-w-xs bg-background"
-              onCloseAutoFocus={(event) => {
-                const hash = pendingHash.current;
-                pendingHash.current = null;
-                if (!hash) return;
-                event.preventDefault();
-                document.getElementById(hash)?.scrollIntoView();
-              }}
-            >
+            <SheetContent side="right" className="w-[82vw] max-w-xs bg-background">
               <SheetTitle className="font-serif text-2xl font-normal">Menu</SheetTitle>
               <SheetDescription className="sr-only">Site navigation</SheetDescription>
               <nav aria-label="Mobile" className="mt-6 flex flex-col">
                 {navItems.map((item) => (
                   <Link
-                    key={item.hash}
-                    to="/"
-                    hash={item.hash}
-                    onClick={() => {
-                      pendingHash.current = item.hash;
-                      setMenuOpen(false);
-                    }}
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setMenuOpen(false)}
+                    activeProps={{ className: "text-primary" }}
                     className="border-b border-border py-4 font-serif text-xl"
                   >
                     {item.label}

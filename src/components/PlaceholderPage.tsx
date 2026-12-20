@@ -17,7 +17,7 @@ export function PlaceholderPage({ title }: { title: string }) {
           <h1 className="mt-3 text-4xl sm:text-5xl">{title}</h1>
           <span className="mx-auto mt-6 block h-px w-16 bg-gold" />
           <p className="mt-6 text-lg text-foreground/85">
-            This page will be created once the order is placed.
+            This page has not been created yet because the owner has not ordered it.
           </p>
           <p className="mt-2 text-sm text-muted-foreground">
             Until then, everything you need is on the home page, or you can message the studio

@@ -36,4 +36,5 @@ use the editor.
 - Pages not yet built use the shared `PlaceholderPage` and `placeholderHead` (noindex). Why: one message and one look for all unbuilt pages.
 - WhatsApp links and messages are built only through `src/lib/whatsapp.ts`; opening-hours logic only in `src/lib/hours.ts`; both are covered by `src/test/studio-rules.test.ts`.
 - Absolute-URL SEO tags (canonical, og:url, og:image, schema url) are driven by `business.siteUrl` and omitted while it is empty. Why: the final domain is not known yet.
-- Photos are remote assets referenced by `.asset.json` pointers in `src/assets/`; icons and `og-image.png` are real files in `public/`.
+- Photos are real `.jpg` files in `src/assets/`, imported by the code; icons and `og-image.png` are real files in `public/`. Why: the site must also run on hosts outside Lovable, such as Vercel.
+- Hosting config stays untouched: the build picks the target from the host (Vercel is detected automatically), so no `vercel.json` or preset is set. Why: one codebase must deploy on both Lovable and Vercel.

@@ -11,8 +11,8 @@ export function SiteFooter() {
         <div>
           <Logo tone="light" />
           <p className="mt-5 max-w-xs text-sm text-ivory/75">
-            A beauty salon and makeover studio in Narowal. Hair, makeup, skin care and a small
-            range of skincare products.
+            A beauty salon and makeover studio in Narowal. Hair, makeup, skin care and a small range
+            of skincare products.
           </p>
         </div>
 

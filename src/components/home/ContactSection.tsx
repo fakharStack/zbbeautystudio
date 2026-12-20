@@ -59,7 +59,10 @@ export function ContactSection() {
               <div>
                 <dt className="text-sm text-muted-foreground">Phone / WhatsApp</dt>
                 <dd>
-                  <a href={`tel:${business.phoneTel}`} className="underline-offset-4 hover:underline">
+                  <a
+                    href={`tel:${business.phoneTel}`}
+                    className="underline-offset-4 hover:underline"
+                  >
                     {business.phoneIntl}
                   </a>
                 </dd>

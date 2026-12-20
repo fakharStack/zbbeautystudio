@@ -69,7 +69,9 @@ describe("service group starting price", () => {
     expect(lowestPrice(group)).toBe(500);
   });
   it("is empty while no price is confirmed, so the site says Ask on WhatsApp", () => {
-    expect(lowestPrice({ title: "Hair", image, items: [{ name: "Haircut", price: null }] })).toBeNull();
+    expect(
+      lowestPrice({ title: "Hair", image, items: [{ name: "Haircut", price: null }] }),
+    ).toBeNull();
   });
 });
 

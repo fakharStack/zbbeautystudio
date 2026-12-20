@@ -27,3 +27,12 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Deploying on Vercel
+
+1. Push this repository to GitHub.
+2. In Vercel choose **Add New → Project** and import the repository.
+3. Keep the default settings (build command `vite build`, no output directory) and deploy.
+
+The build detects Vercel on its own and produces the right output; no `vercel.json` is needed.
+After the first deploy, put the final site address in `siteUrl` in `src/data/business.ts` so the share image, canonical link and sitemap use it.

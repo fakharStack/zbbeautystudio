@@ -1,5 +1,5 @@
 import { Phone, Star } from "lucide-react";
-import heroPhoto from "@/assets/hero-bridal-makeup.jpg.asset.json";
+import heroPhoto from "@/assets/hero-bridal-makeup.jpg";
 import { Photo } from "@/components/Photo";
 import { OpenStatus } from "@/components/OpenStatus";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
@@ -17,8 +17,8 @@ export function Hero() {
             Your look, done with care, <em className="text-primary">right here in Narowal</em>
           </h1>
           <p className="mt-6 max-w-md text-lg text-foreground/80">
-            Hair, makeup, bridal and skin care at New Aziz Market, Chan Peer Road. Message us and
-            we will find a time that suits you.
+            Hair, makeup, bridal and skin care at New Aziz Market, Chan Peer Road. Message us and we
+            will find a time that suits you.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -54,7 +54,7 @@ export function Hero() {
             className="absolute -right-5 -top-5 bottom-10 left-10 rounded-md bg-sand md:-right-8 md:-top-8"
           />
           <Photo
-            src={heroPhoto.url}
+            src={heroPhoto}
             alt="Makeup artist applying lip colour to a bride with a fine brush"
             width={1400}
             height={2099}

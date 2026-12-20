@@ -1,5 +1,5 @@
-import aboutPhoto from "@/assets/about-hands.jpg.asset.json";
-import makeupPhoto from "@/assets/gallery-makeup.jpg.asset.json";
+import aboutPhoto from "@/assets/about-hands.jpg";
+import makeupPhoto from "@/assets/gallery-makeup.jpg";
 import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading, ViewAllLink } from "@/components/home/SectionHeading";
@@ -29,14 +29,14 @@ export function AboutPreview() {
       <div className="grid items-center gap-14 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
         <div className="relative mx-auto w-full max-w-sm pb-10 pr-8 md:max-w-none">
           <Photo
-            src={aboutPhoto.url}
+            src={aboutPhoto}
             alt="Hands applying a skin care product beside a small table"
             width={1400}
             height={2100}
             className="aspect-[4/5] w-full rounded-md"
           />
           <Photo
-            src={makeupPhoto.url}
+            src={makeupPhoto}
             alt="Makeup brushes and powders on a cream surface"
             width={1400}
             height={933}
@@ -49,8 +49,8 @@ export function AboutPreview() {
           <div className="mt-6 space-y-4 text-foreground/85">
             <p>
               ZB Beauty Studio is a neighbourhood salon in New Aziz Market on Chan Peer Road. People
-              come to us for a haircut before Eid, makeup for a family wedding, or simply an hour
-              to look after their skin.
+              come to us for a haircut before Eid, makeup for a family wedding, or simply an hour to
+              look after their skin.
             </p>
             <p>
               We listen first. You tell us what you like and what you do not, and we work from

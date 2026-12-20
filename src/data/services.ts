@@ -1,10 +1,10 @@
 // Services shown on the homepage. Set `price` to a number (PKR) once the client confirms it;
 // while every price in a group is null the site shows "Ask on WhatsApp" instead.
 // Photos are samples from Pexels (free licence) until the studio's own photos arrive.
-import hairPhoto from "@/assets/gallery-blowdry.jpg.asset.json";
-import bridalPhoto from "@/assets/hero-mehndi.jpg.asset.json";
-import skinPhoto from "@/assets/service-facial.jpg.asset.json";
-import handsPhoto from "@/assets/service-hands.jpg.asset.json";
+import hairPhoto from "@/assets/gallery-blowdry.jpg";
+import bridalPhoto from "@/assets/hero-mehndi.jpg";
+import skinPhoto from "@/assets/service-facial.jpg";
+import handsPhoto from "@/assets/service-hands.jpg";
 
 export type Service = { name: string; price: number | null };
 export type ServiceGroup = {
@@ -17,7 +17,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     title: "Hair",
     image: {
-      src: hairPhoto.url,
+      src: hairPhoto,
       alt: "Hair being blow-dried around a round brush",
       width: 1400,
       height: 2100,
@@ -33,7 +33,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     title: "Makeup & Bridal",
     image: {
-      src: bridalPhoto.url,
+      src: bridalPhoto,
       alt: "Bridal hands with fresh mehndi and gold bangles",
       width: 1400,
       height: 2100,
@@ -48,7 +48,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     title: "Skin & Facials",
     image: {
-      src: skinPhoto.url,
+      src: skinPhoto,
       alt: "Facial massage during a skin treatment",
       width: 1400,
       height: 2100,
@@ -63,7 +63,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     title: "Hands & Feet",
     image: {
-      src: handsPhoto.url,
+      src: handsPhoto,
       alt: "A neatly manicured hand with soft neutral polish",
       width: 1400,
       height: 933,

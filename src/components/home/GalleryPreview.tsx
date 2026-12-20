@@ -11,9 +11,7 @@ export function GalleryPreview() {
   const [index, setIndex] = useState<number | null>(null);
   const current = index === null ? undefined : galleryPhotos[index];
   const step = (delta: number) =>
-    setIndex((i) =>
-      i === null ? i : (i + delta + galleryPhotos.length) % galleryPhotos.length,
-    );
+    setIndex((i) => (i === null ? i : (i + delta + galleryPhotos.length) % galleryPhotos.length));
 
   return (
     <section id="gallery" className="bg-sand">
@@ -84,7 +82,12 @@ export function GalleryPreview() {
             <span className="text-sm text-muted-foreground">
               {index === null ? "" : `${index + 1} of ${galleryPhotos.length}`}
             </span>
-            <Button variant="outline" size="icon-lg" aria-label="Next photo" onClick={() => step(1)}>
+            <Button
+              variant="outline"
+              size="icon-lg"
+              aria-label="Next photo"
+              onClick={() => step(1)}
+            >
               <ChevronRight />
             </Button>
           </div>

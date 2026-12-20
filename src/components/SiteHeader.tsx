@@ -4,7 +4,13 @@ import { useState } from "react";
 import { Logo } from "@/components/Logo";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { business } from "@/data/business";
 import { whatsappLink } from "@/lib/whatsapp";
 
@@ -49,7 +55,12 @@ export function SiteHeader() {
 
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon-lg" className="h-11 w-11 lg:hidden" aria-label="Open menu">
+              <Button
+                variant="outline"
+                size="icon-lg"
+                className="h-11 w-11 lg:hidden"
+                aria-label="Open menu"
+              >
                 <Menu />
               </Button>
             </SheetTrigger>

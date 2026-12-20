@@ -18,11 +18,7 @@ export function Monogram({ tone = "dark", className }: { tone?: Tone; className?
         transform="translate(20.5 66) scale(0.0285 -0.0285)"
         fill={tone === "light" ? "var(--ivory)" : "var(--espresso)"}
       />
-      <path
-        d={B_PATH}
-        transform="translate(46.5 74) scale(0.0285 -0.0285)"
-        fill="var(--clay)"
-      />
+      <path d={B_PATH} transform="translate(46.5 74) scale(0.0285 -0.0285)" fill="var(--clay)" />
     </svg>
   );
 }

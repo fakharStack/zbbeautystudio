@@ -35,8 +35,7 @@ export const business = {
     { label: "Instagram", url: "" },
     { label: "Facebook", url: "" },
   ],
-  bookingGreeting:
-    "Assalam o Alaikum, I would like to book an appointment at ZB Beauty Studio.",
+  bookingGreeting: "Assalam o Alaikum, I would like to book an appointment at ZB Beauty Studio.",
 } as const;
 
 export const fullAddress = `${business.address.street}, ${business.address.city}, ${business.address.postalCode}, ${business.address.country}`;

@@ -55,8 +55,8 @@ export function ProductsPreview() {
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <SectionHeading eyebrow="Products" title="Skincare & health products">
           <p>
-            A small range we keep at the studio. Add what you need to your order list and send it
-            to us on WhatsApp.
+            A small range we keep at the studio. Add what you need to your order list and send it to
+            us on WhatsApp.
           </p>
         </SectionHeading>
         <Button
@@ -75,7 +75,11 @@ export function ProductsPreview() {
         </Button>
       </div>
 
-      <div role="group" aria-label="Filter products by category" className="mt-9 flex flex-wrap gap-2">
+      <div
+        role="group"
+        aria-label="Filter products by category"
+        className="mt-9 flex flex-wrap gap-2"
+      >
         {filters.map((f) => (
           <button
             key={f}
@@ -96,8 +100,8 @@ export function ProductsPreview() {
 
       {visible.length === 0 ? (
         <p className="mt-8 rounded-md border border-dashed border-input px-5 py-10 text-center text-muted-foreground">
-          More products in this category will be listed here soon. Ask us on WhatsApp for what is
-          in stock today.
+          More products in this category will be listed here soon. Ask us on WhatsApp for what is in
+          stock today.
         </p>
       ) : (
         <ul className="mt-8 grid gap-x-12 border-t border-border md:grid-cols-2">

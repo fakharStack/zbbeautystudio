@@ -38,9 +38,7 @@ const jsonLd = {
     opens: "10:00",
     closes: "18:00",
   },
-  ...(site
-    ? { url: `${site}/`, logo: `${site}/icon-512.png`, image: shareImage }
-    : {}),
+  ...(site ? { url: `${site}/`, logo: `${site}/icon-512.png`, image: shareImage } : {}),
 };
 
 export const Route = createFileRoute("/")({

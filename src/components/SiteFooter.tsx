@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Logo } from "@/components/Logo";
 import { business, fullAddress } from "@/data/business";
 import { navItems } from "@/components/SiteHeader";
+import { whatsappLink } from "@/lib/whatsapp";
 
 export function SiteFooter() {
   return (
@@ -29,6 +30,16 @@ export function SiteFooter() {
             <p>
               <a className="underline-offset-4 hover:underline" href={`tel:${business.phoneTel}`}>
                 {business.phoneIntl}
+              </a>
+            </p>
+            <p>
+              <a
+                className="underline-offset-4 hover:underline"
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Message us on WhatsApp
               </a>
             </p>
             <p>

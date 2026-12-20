@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { lowestPrice } from "@/data/services";
 import { isOpenAt } from "@/lib/hours";
-import { buildBookingMessage, buildOrderMessage, orderTotal } from "@/lib/whatsapp";
+import { buildBookingMessage, buildOrderMessage, orderTotal, whatsappLink } from "@/lib/whatsapp";
 
 describe("opening hours (10 AM to 6 PM, every day, Pakistan time)", () => {
   // Pakistan is UTC+5.
@@ -70,5 +70,19 @@ describe("service group starting price", () => {
   });
   it("is empty while no price is confirmed, so the site says Ask on WhatsApp", () => {
     expect(lowestPrice({ title: "Hair", image, items: [{ name: "Haircut", price: null }] })).toBeNull();
+  });
+});
+
+describe("WhatsApp link format", () => {
+  it("uses 923044509383 (digits only, no plus, no leading 0) and an encoded message", () => {
+    const link = whatsappLink("Assalam o Alaikum, I would like to book.\nName: Ayesha");
+    expect(link).toBe(
+      "https://wa.me/923044509383?text=Assalam%20o%20Alaikum%2C%20I%20would%20like%20to%20book.%0AName%3A%20Ayesha",
+    );
+  });
+  it("prefills the booking greeting by default", () => {
+    expect(decodeURIComponent(whatsappLink().split("?text=")[1] ?? "")).toBe(
+      "Assalam o Alaikum, I would like to book an appointment at ZB Beauty Studio.",
+    );
   });
 });
